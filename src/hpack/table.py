@@ -22,7 +22,6 @@ def table_entry_size(name: bytes, value: bytes) -> int:
     """
     return 32 + len(name) + len(value)
 
-
 class HeaderTable:
     """
     Implements the combined static and dynamic header table
@@ -218,6 +217,32 @@ class HeaderTable:
             cursize -= table_entry_size(name, value)
             log.debug("Evicting %s: %s from the header table", name, value)
         self._current_size = cursize
+
+    def dynamic_state(self) -> tuple[int, bool, tuple[tuple[bytes, bytes], ...]]:
+        """
+        Capture the full dynamic-table state needed to reconstruct it later.
+
+        Returns a tuple of the configured maximum size, the resize flag and
+        the dynamic entries ordered newest-first (the deque order).
+        """
+        return self._maxsize, self.resized, tuple(self.dynamic_entries)
+
+    def restore_dynamic_state(
+        self,
+        maxsize: int,
+        resized: bool,
+        entries: tuple[tuple[bytes, bytes], ...],
+    ) -> None:
+        """
+        Replace the dynamic-table state with a previously captured one.
+
+        The current size is recomputed from the supplied entries rather than
+        trusted from the caller.
+        """
+        self._maxsize = maxsize
+        self.resized = resized
+        self.dynamic_entries = deque(entries)
+        self._current_size = sum(table_entry_size(name, value) for name, value in entries)
 
 
 def _build_static_table_mapping() -> dict[bytes, tuple[int, dict[bytes, int]]]:

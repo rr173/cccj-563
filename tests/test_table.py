@@ -141,3 +141,34 @@ class TestHeaderTable:
         tbl.maxsize = 146
         assert len(tbl.dynamic_entries) == 2
         assert tbl._current_size == 98
+
+    def test_dynamic_state_roundtrip(self):
+        tbl = HeaderTable()
+        tbl.maxsize = 2048
+        tbl.add(b'name-one', b'value-one')
+        tbl.add(b'name-two', b'value-two')
+        maxsize, resized, entries = tbl.dynamic_state()
+        assert maxsize == 2048
+        assert resized is True
+        assert entries == tuple(tbl.dynamic_entries)
+
+        restored = HeaderTable()
+        restored.restore_dynamic_state(maxsize, resized, entries)
+        assert restored.maxsize == 2048
+        assert restored.resized is True
+        assert list(restored.dynamic_entries) == list(tbl.dynamic_entries)
+        expected_size = sum(
+            table_entry_size(name, value) for name, value in entries
+        )
+        assert restored._current_size == expected_size
+        # The restored table answers indexed lookups identically.
+        for index in range(HeaderTable.STATIC_TABLE_LENGTH + 1,
+                           HeaderTable.STATIC_TABLE_LENGTH + 1 + len(entries)):
+            assert restored.get_by_index(index) == tbl.get_by_index(index)
+
+    def test_restore_dynamic_state_replaces_existing_entries(self):
+        tbl = HeaderTable()
+        tbl.add(b'old', b'entry')
+        tbl.restore_dynamic_state(4096, False, ((b'new', b'entry'),))
+        assert list(tbl.dynamic_entries) == [(b'new', b'entry')]
+        assert tbl._current_size == table_entry_size(b'new', b'entry')

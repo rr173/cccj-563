@@ -10,6 +10,14 @@ dev
 
 **API Changes (Backward Compatible)**
 
+- Added a persistent, single-connection header block archive (``hpack.HeaderArchive``
+  and ``hpack.HeaderArchiveSnapshot``). Compressed header blocks can be appended
+  with monotonic sequence numbers, queried by sequence range together with their
+  decoded headers and raw-byte digests, compacted, and reopened in a new process
+  while preserving the connection's HPACK dynamic table semantics.
+- Added ``HeaderTable.dynamic_state`` and ``HeaderTable.restore_dynamic_state``
+  to capture and restore HPACK dynamic table state.
+
 **Bugfixes**
 
 
