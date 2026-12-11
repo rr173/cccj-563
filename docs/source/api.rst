@@ -15,6 +15,14 @@ This document provides the HPACK API.
 .. autoclass:: hpack.NeverIndexedHeaderTuple
    :members: indexable
 
+Streaming header export
+-----------------------
+
+.. autoclass:: hpack.StreamingHeaderExporter
+   :members: export_block
+
+.. autoclass:: hpack.StreamingHeaderError
+
 .. autoclass:: hpack.HPACKError
 
 .. autoclass:: hpack.HPACKDecodingError

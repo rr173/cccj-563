@@ -26,6 +26,7 @@ from .archive import (
 )
 from .exceptions import HPACKDecodingError, HPACKError, InvalidTableIndex, InvalidTableIndexError, InvalidTableSizeError, OversizedHeaderListError
 from .hpack import Decoder, Encoder
+from .stream import StreamingHeaderError, StreamingHeaderExporter
 from .struct import HeaderTuple, NeverIndexedHeaderTuple
 
 __all__ = [
@@ -53,6 +54,8 @@ __all__ = [
     "NeverIndexedHeaderTuple",
     "OversizedHeaderListError",
     "SnapshotOutOfRangeError",
+    "StreamingHeaderError",
+    "StreamingHeaderExporter",
     "SupplementBlock",
     "SupplementConflictError",
     "SupplementDecodeError",

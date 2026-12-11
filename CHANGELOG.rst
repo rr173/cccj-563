@@ -28,6 +28,22 @@ dev
   complete new version on reopen.
 - Added ``HeaderTable.dynamic_state`` and ``HeaderTable.restore_dynamic_state``
   to capture and restore HPACK dynamic table state.
+- Added a streaming header export interface (``hpack.StreamingHeaderExporter``)
+  for handing selected header fields of a captured HTTP/2 connection to another
+  team without buffering a whole compressed block. Header blocks are submitted
+  in connection order as one-shot iterators of byte fragments whose boundaries
+  may fall anywhere inside an HPACK representation; each successful block is
+  written atomically to a caller-chosen, not-yet-existing path as a standalone
+  HPACK block that a fresh ``Decoder`` with an empty dynamic table can decode
+  independently. Exported fields are selected by exact raw-byte header name,
+  field order and duplicates as well as never-indexed markings are preserved,
+  and the header-list size limit applies to non-exported fields too. Malformed
+  blocks (truncation, invalid indices, illegal Huffman data, oversized lists)
+  never create the destination and leave the connection's HPACK context
+  untouched, so a re-captured block can be resubmitted on the same exporter.
+  Decompressed header values above 64 KiB are spooled to temporary files, so a
+  single 96 MiB value is handled with only a few hundred KiB of additional
+  resident memory.
 
 **Bugfixes**
 
