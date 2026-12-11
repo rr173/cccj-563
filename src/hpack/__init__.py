@@ -1,6 +1,7 @@
 """
 HTTP/2 header encoding for Python.
 """
+
 from __future__ import annotations
 
 from .archive import (
@@ -13,7 +14,15 @@ from .archive import (
     BlockRecord,
     HeaderArchive,
     HeaderArchiveSnapshot,
+    Marker,
+    MarkerConflictError,
+    MarkerExistsError,
+    MarkerNotFoundError,
     SnapshotOutOfRangeError,
+    SupplementBlock,
+    SupplementConflictError,
+    SupplementDecodeError,
+    SupplementPreview,
 )
 from .exceptions import HPACKDecodingError, HPACKError, InvalidTableIndex, InvalidTableIndexError, InvalidTableSizeError, OversizedHeaderListError
 from .hpack import Decoder, Encoder
@@ -37,9 +46,17 @@ __all__ = [
     "InvalidTableIndex",
     "InvalidTableIndexError",
     "InvalidTableSizeError",
+    "Marker",
+    "MarkerConflictError",
+    "MarkerExistsError",
+    "MarkerNotFoundError",
     "NeverIndexedHeaderTuple",
     "OversizedHeaderListError",
     "SnapshotOutOfRangeError",
+    "SupplementBlock",
+    "SupplementConflictError",
+    "SupplementDecodeError",
+    "SupplementPreview",
 ]
 
 __version__ = "4.3.0+dev"

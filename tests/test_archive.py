@@ -148,7 +148,7 @@ class ArchiveTestCase(unittest.TestCase):
         # Decoder settings survive as well.
         with sqlite3.connect(self.path) as conn:
             conn.row_factory = sqlite3.Row
-            cp = conn.execute("SELECT * FROM checkpoint WHERE id=1").fetchone()
+            cp = conn.execute("SELECT * FROM checkpoint ORDER BY gen_id DESC LIMIT 1").fetchone()
             self.assertGreaterEqual(cp["seq"], 34)
             self.assertEqual(cp["maxsize"], 4096)
 
@@ -492,7 +492,7 @@ class ArchiveTestCase(unittest.TestCase):
         with HeaderArchive.open(self.path) as arc:
             arc.append_block(make_blocks(1)[0])
         with sqlite3.connect(self.path) as conn:
-            conn.execute("UPDATE checkpoint SET maxsize = 99999 WHERE id = 1")
+            conn.execute("UPDATE checkpoint SET maxsize = 99999 WHERE gen_id = 1")
             conn.commit()
         with self.assertRaises(ArchiveCorruptedError):
             HeaderArchive.open(self.path)
@@ -688,8 +688,8 @@ class ArchiveTestCase(unittest.TestCase):
             # Inject an ancient pin simulating a crashed snapshot.
             with sqlite3.connect(self.path) as conn:
                 conn.execute(
-                    "INSERT INTO pins (pin_start, created) VALUES (?, ?)",
-                    (1, time.time() - 10_000),
+                    "INSERT INTO pins (gen_id, pin_start, created) VALUES (?, ?, ?)",
+                    (1, 1, time.time() - 10_000),
                 )
                 conn.commit()
             # With reaping disabled the old pin blocks all pruning.
@@ -725,7 +725,7 @@ class ArchiveTestCase(unittest.TestCase):
         # Truncated length prefix / name / value each fail distinctly.
         for blob in (b"\x00\x00\x00", b"\x00\x00\x00\x10short", b"\x00\x00\x00\x01a\x00\x00\x00\x10bb"):
             with sqlite3.connect(self.path) as conn:
-                conn.execute("UPDATE checkpoint SET entries = ? WHERE id = 1", (blob,))
+                conn.execute("UPDATE checkpoint SET entries = ? WHERE gen_id = 1", (blob,))
                 conn.commit()
             with self.assertRaises(ArchiveCorruptedError):
                 HeaderArchive.open(self.path)

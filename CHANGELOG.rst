@@ -15,6 +15,17 @@ dev
   with monotonic sequence numbers, queried by sequence range together with their
   decoded headers and raw-byte digests, compacted, and reopened in a new process
   while preserving the connection's HPACK dynamic table semantics.
+- Added tail-correction support to ``HeaderArchive``. A confirmed tail can be
+  named with ``create_marker``, an alternative ordered sequence of HPACK blocks
+  can be decoded non-destructively with ``preview_supplement`` (reporting the
+  connection sequence numbers, decoded headers and raw-byte digests against the
+  marker's dynamic-table state), and a fully previewed supplement can replace
+  the whole tail after the marker atomically with ``adopt_supplement``. Old
+  snapshots keep their complete view until closed; superseded tails are reclaimed
+  by compaction only once nothing references them. Adoption is version-checked,
+  so stale previews and markers whose prefix was rewritten report explicit
+  conflicts, and an interrupted publish leaves either the complete old or the
+  complete new version on reopen.
 - Added ``HeaderTable.dynamic_state`` and ``HeaderTable.restore_dynamic_state``
   to capture and restore HPACK dynamic table state.
 

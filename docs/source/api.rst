@@ -31,12 +31,21 @@ Persistent header archives
 --------------------------
 
 .. autoclass:: hpack.HeaderArchive
-   :members: open, close, closed, confirmed_prefix, failure, append_block, snapshot, compact
+   :members: open, close, closed, confirmed_prefix, failure, append_block, snapshot, compact, create_marker, preview_supplement, adopt_supplement
 
 .. autoclass:: hpack.HeaderArchiveSnapshot
    :members: close, closed, prefix, block, digest, range_blocks, range_headers, headers
 
 .. autoclass:: hpack.BlockRecord
+   :members:
+
+.. autoclass:: hpack.Marker
+   :members:
+
+.. autoclass:: hpack.SupplementPreview
+   :members:
+
+.. autoclass:: hpack.SupplementBlock
    :members:
 
 .. autoclass:: hpack.ArchiveError
@@ -51,3 +60,14 @@ Persistent header archives
 .. autoclass:: hpack.ArchiveCorruptedError
 
 .. autoclass:: hpack.SnapshotOutOfRangeError
+
+.. autoclass:: hpack.MarkerExistsError
+
+.. autoclass:: hpack.MarkerNotFoundError
+
+.. autoclass:: hpack.MarkerConflictError
+
+.. autoclass:: hpack.SupplementDecodeError
+   :members: marker_name, failed_seq, cause
+
+.. autoclass:: hpack.SupplementConflictError
