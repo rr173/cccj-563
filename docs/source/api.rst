@@ -35,6 +35,34 @@ Streaming header export
 
 .. autoclass:: hpack.InvalidTableSizeError
 
+Multi-prefix capture interpretation
+-----------------------------------
+
+.. autoclass:: hpack.CaptureSession
+   :members: add_prefix, feed_block, query_block, query_all, compatible_prefixes, recorded_block_count, pending_position
+
+.. autoclass:: hpack.InterpretedField
+   :members:
+
+.. autoclass:: hpack.BlockInterpretation
+   :members:
+
+.. autoclass:: hpack.InterpretationGroup
+   :members:
+
+.. autoclass:: hpack.CaptureError
+
+.. autoclass:: hpack.PrefixDecodeError
+   :members: prefix_id, block_index, cause
+
+.. autoclass:: hpack.BlockRejectedError
+   :members: position, errors, reasons
+
+.. autoclass:: hpack.NoCompatiblePrefixesError
+
+.. autoclass:: hpack.UnknownBlockError
+   :members: position, recorded
+
 Persistent header archives
 --------------------------
 

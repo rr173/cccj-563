@@ -24,6 +24,17 @@ from .archive import (
     SupplementDecodeError,
     SupplementPreview,
 )
+from .capture import (
+    BlockInterpretation,
+    BlockRejectedError,
+    CaptureError,
+    CaptureSession,
+    InterpretationGroup,
+    InterpretedField,
+    NoCompatiblePrefixesError,
+    PrefixDecodeError,
+    UnknownBlockError,
+)
 from .exceptions import HPACKDecodingError, HPACKError, InvalidTableIndex, InvalidTableIndexError, InvalidTableSizeError, OversizedHeaderListError
 from .hpack import Decoder, Encoder
 from .stream import StreamingHeaderError, StreamingHeaderExporter
@@ -36,7 +47,11 @@ __all__ = [
     "ArchiveDecodeError",
     "ArchiveError",
     "ArchiveLockedError",
+    "BlockInterpretation",
     "BlockRecord",
+    "BlockRejectedError",
+    "CaptureError",
+    "CaptureSession",
     "Decoder",
     "Encoder",
     "HPACKDecodingError",
@@ -44,6 +59,8 @@ __all__ = [
     "HeaderArchive",
     "HeaderArchiveSnapshot",
     "HeaderTuple",
+    "InterpretationGroup",
+    "InterpretedField",
     "InvalidTableIndex",
     "InvalidTableIndexError",
     "InvalidTableSizeError",
@@ -52,7 +69,9 @@ __all__ = [
     "MarkerExistsError",
     "MarkerNotFoundError",
     "NeverIndexedHeaderTuple",
+    "NoCompatiblePrefixesError",
     "OversizedHeaderListError",
+    "PrefixDecodeError",
     "SnapshotOutOfRangeError",
     "StreamingHeaderError",
     "StreamingHeaderExporter",
@@ -60,6 +79,7 @@ __all__ = [
     "SupplementConflictError",
     "SupplementDecodeError",
     "SupplementPreview",
+    "UnknownBlockError",
 ]
 
 __version__ = "4.3.0+dev"

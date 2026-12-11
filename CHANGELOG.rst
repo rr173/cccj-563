@@ -44,6 +44,24 @@ dev
   Decompressed header values above 64 KiB are spooled to temporary files, so a
   single 96 MiB value is handled with only a few hundred KiB of additional
   resident memory.
+- Added a multi-prefix capture interpretation interface (``hpack.CaptureSession``)
+  for judging an HTTP/2 stream whose capture began mid-connection against
+  several candidate prefixes. Candidate prefixes are registered on demand with
+  ``add_prefix`` and replayed against everything recorded so far; complete
+  captured blocks are fed in capture order with ``feed_block``, after which
+  ``compatible_prefixes`` lists the prefixes still consistent with all the data
+  and ``query_block``/``query_all`` return each block's distinct header lists
+  together with the still-live prefixes supporting them. Every field keeps its
+  raw bytes, block-relative byte position, ordinal and never-indexed marking,
+  including repeated fields. A block that fails under every prefix raises
+  ``BlockRejectedError`` with the per-prefix decode reasons (truncation, illegal
+  Huffman data, invalid dynamic indices, oversized lists) without consuming a
+  position or changing any state, so corrected bytes for the same position can
+  be fed next; earlier judgements are revisited automatically once supporting
+  prefixes are later eliminated. Shared dynamic-table and header-list size
+  limits apply to every candidate, and identical decoded bytes are interned
+  across candidates so 4,096 prefixes against a 16 KiB table stay within a
+  few MiB of additional resident memory.
 
 **Bugfixes**
 
